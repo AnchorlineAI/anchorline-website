@@ -4,4 +4,52 @@ import Arrow from '../../components/DesignArrow.astro';
 import AuditClose from '../../components/AuditClose.astro';
 import { services } from '../../data';
 ---
-<Site description="Explore Anchorline website development, SEO and AI-search visibility, lead-generation pilots, and website care." title="Digital Services | Anchorline Systems"><section class="container page-intro"><p class="eyebrow">Digital services</p><h1>Better websites.<br />Useful growth work.</h1><p class="lede">Website development, search visibility, and focused lead generation. Choose the work you need without taking on a bigger package.</p></section><section class="container section service-list services-full">{services.map(s => <a href={`/services/${s.slug}/`}><span class="mono">{s.number}</span><div><h2>{s.title}</h2><p>{s.short}</p></div><Arrow /></a>)}</section><AuditClose /></Site>
+<Site description="Explore 2ndBrainOS website tools and First Fix, alongside Anchorline's website development, search visibility, lead generation, and website care." title="Digital Services | Anchorline Systems">
+  <section class="container page-intro">
+    <p class="eyebrow">Digital services</p>
+    <h1>Better websites.<br />Useful growth work.</h1>
+    <p class="lede">Website development, search visibility, and focused lead generation. Choose the work you need without taking on a bigger package.</p>
+  </section>
+
+  <section class="service-band" aria-labelledby="product-heading">
+    <div class="container section product-introduction">
+      <p class="eyebrow">A product by Anchorline Systems</p>
+      <h2 id="product-heading">Meet 2ndBrainOS,<br />our business command center.</h2>
+      <p class="product-lede">We’re starting with your website: find a problem, agree on a fix, and show what changed.</p>
+      <div class="package-grid">
+        <article>
+          <p class="eyebrow">Available now</p>
+          <h3>Website tools &amp; First Fix</h3>
+          <p>Explore website checks and managed fixes on 2ndBrainOS. Start with one agreed website fix, with your approval before an edit and before-and-after proof when we make the change.</p>
+          <p>If we can’t safely make the edit, we’ll provide the steps or copy.</p>
+          <a class="button" href="https://2ndbrainos.com/">Explore 2ndBrainOS <Arrow /></a>
+          <p class="existing-plan">Already have a plan? <a href="https://2ndbrainos.com/first-fix/">Submit your First Fix request.</a></p>
+        </article>
+        <article>
+          <p class="eyebrow">In development</p>
+          <h3>Today, Finance &amp; Marketing</h3>
+          <p>We’re building the Today workspace to bring this work together with finance and marketing as those tools are ready. These parts of the command center aren’t available yet.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section service-list services-full" aria-label="Consulting services">
+    <p class="eyebrow">Consulting services</p>
+    {services.map(s => <a href={`/services/${s.slug}/`}><span class="mono">{s.number}</span><div><h2>{s.title}</h2><p>{s.short}</p></div><Arrow /></a>)}
+  </section>
+  <AuditClose />
+</Site>
+
+<style>
+  .product-introduction > h2 { max-width: 900px; }
+  .product-lede { max-width: 650px; margin-top: 24px; color: var(--muted); font-size: 20px; }
+  .product-introduction .eyebrow { color: var(--ink); }
+  .product-introduction .package-grid h3 { margin-top: 0; }
+  .product-introduction .button { margin-top: 24px; }
+  .existing-plan { font-size: 15px; }
+  .existing-plan a { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 640px) {
+    .product-lede { font-size: 18px; }
+  }
+</style>
