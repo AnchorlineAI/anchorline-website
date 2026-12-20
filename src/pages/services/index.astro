@@ -4,4 +4,51 @@ import Arrow from '../../components/DesignArrow.astro';
 import AuditClose from '../../components/AuditClose.astro';
 import { services } from '../../data';
 ---
-<Site description="Explore Anchorline website development, SEO and AI-search visibility, lead-generation pilots, and website care." title="Digital Services | Anchorline Systems"><section class="container page-intro"><p class="eyebrow">Digital services</p><h1>Better websites.<br />Useful growth work.</h1><p class="lede">Website development, search visibility, and focused lead generation. Choose the work you need without taking on a bigger package.</p></section><section class="container section service-list services-full">{services.map(s => <a href={`/services/${s.slug}/`}><span class="mono">{s.number}</span><div><h2>{s.title}</h2><p>{s.short}</p></div><Arrow /></a>)}</section><AuditClose /></Site>
+<Site description="Explore the free 2ndBrainOS website scan, alongside Anchorline's website development, search visibility, lead generation, and website care." title="Digital Services | Anchorline Systems">
+  <section class="container page-intro">
+    <p class="eyebrow">Digital services</p>
+    <h1>Better websites.<br />Useful growth work.</h1>
+    <p class="lede">Website development, search visibility, and focused lead generation. Choose the work you need without taking on a bigger package.</p>
+  </section>
+
+  <section class="service-band" aria-labelledby="product-heading">
+    <div class="container section product-introduction">
+      <p class="eyebrow">A product by Anchorline Systems</p>
+      <h2 id="product-heading">Meet 2ndBrainOS,<br />our business command center.</h2>
+      <p class="product-lede">Start with a free scan of one public website page to see what may need attention.</p>
+      <div class="package-grid">
+        <article>
+          <p class="eyebrow">Available now</p>
+          <h3>Free website scan</h3>
+          <p>See what one public page tells search engines, with six checks and a practical next step. No login or email required.</p>
+          <a class="button" href="https://2ndbrainos.com/free-audit/">Explore the free website scan <Arrow /></a>
+        </article>
+        <article>
+          <p class="eyebrow">In development</p>
+          <h3>Today, Finance &amp; Marketing</h3>
+          <p>We’re building the Today workspace to bring this work together with finance and marketing as those tools are ready. These parts of the command center aren’t available yet.</p>
+        </article>
+      </div>
+      <p class="existing-plan">Already have a plan? <a href="https://2ndbrainos.com/first-fix/">See how to email your First Fix request.</a> A person will review your request and confirm the scope before any work is agreed.</p>
+    </div>
+  </section>
+
+  <section class="container section service-list services-full" aria-label="Consulting services">
+    <p class="eyebrow">Consulting services</p>
+    {services.map(s => <a href={`/services/${s.slug}/`}><span class="mono">{s.number}</span><div><h2>{s.title}</h2><p>{s.short}</p></div><Arrow /></a>)}
+  </section>
+  <AuditClose />
+</Site>
+
+<style>
+  .product-introduction > h2 { max-width: 900px; }
+  .product-lede { max-width: 650px; margin-top: 24px; color: var(--muted); font-size: 20px; }
+  .product-introduction .eyebrow { color: var(--ink); }
+  .product-introduction .package-grid h3 { margin-top: 0; }
+  .product-introduction .button { margin-top: 24px; }
+  .existing-plan { font-size: 15px; color: var(--muted); max-width: 700px; margin-top: 36px; }
+  .existing-plan a { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 640px) {
+    .product-lede { font-size: 18px; }
+  }
+</style>
